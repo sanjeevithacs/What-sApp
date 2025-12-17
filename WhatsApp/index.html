@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Console</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <h2>Register New User</h2>
+            <div class="form-group">
+                <label for="userName">Your Name:</label>
+                <input type="text" id="userName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="userDesc">Description:</label>
+                <input type="text" id="userDesc" placeholder="e.g., Developer, Student, etc." required>
+            </div>
+            <button id="registerBtn">Register & Start</button>
+        </div>
+    </div>
+
+    <div class="console-container" style="display: none;">
+        <div class="console-header">
+            <h1><i class="fab fa-whatsapp"></i> WhatsApp Console</h1>
+            <div class="user-info" id="currentUser">
+                <!-- Current user info will be shown here -->
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="chat">💬 Chat</button>
+            <button class="tab-btn" data-tab="call">📞 Call</button>
+        </div>
+
+        <!-- Chat Tab -->
+        <div class="tab-content active" id="chatTab">
+            <div class="console-output" id="chatOutput">
+                <!-- Chat output will appear here -->
+            </div>
+            <div class="console-input">
+                <input type="text" id="chatInput" placeholder="Type a message (e.g., 'send 2 Hello!')">
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+
+        <!-- Call Tab -->
+        <div class="tab-content" id="callTab">
+            <div class="console-output" id="callOutput">
+                <!-- Call output will appear here -->
+            </div>
+            <div class="console-input">
+                <input type="text" id="callInput" placeholder="Enter call command (e.g., 'voice 2' or 'gvideo friends')">
+                <button id="callBtn">Call</button>
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div class="help-section">
+            <div class="help-tabs">
+                <button class="help-tab-btn active" data-help="chat">Chat Commands</button>
+                <button class="help-tab-btn" data-help="call">Call Commands</button>
+            </div>
+            <div class="help-content">
+                <div class="help-pane active" id="chatHelp">
+                    <h4>Chat Commands:</h4>
+                    <ul>
+                        <li><strong>send [to] [message]</strong> - Send a message to a user</li>
+                        <li><strong>group [group] [message]</strong> - Send a message to a group</li>
+                        <li><strong>delete [me|all]</strong> - Delete your messages</li>
+                    </ul>
+                    <h4>Available Users:</h4>
+                    <div id="userList"></div>
+                    <h4>Available Groups:</h4>
+                    <div id="groupList"></div>
+                </div>
+                <div class="help-pane" id="callHelp">
+                    <h4>Call Commands:</h4>
+                    <ul>
+                        <li><strong>voice [to]</strong> - Make a voice call</li>
+                        <li><strong>video [to]</strong> - Make a video call</li>
+                        <li><strong>gvoice [group]</strong> - Start group voice call</li>
+                        <li><strong>gvideo [group]</strong> - Start group video call</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="console.js"></script>
+</body>
+</html>
